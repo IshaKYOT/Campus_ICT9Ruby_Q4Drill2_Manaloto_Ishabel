@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 2</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .main-box {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 25px;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            max-width: 450px;
+        }
+
+        h1 { color: #cc4400; font-weight: bold; }
+        
+        .label-text { font-weight: bold; color: #ff5e62; margin-top: 10px; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #ff9966;
+            margin-bottom: 15px;
+        }
+
+        .check-btn {
+            background-color: #ff9966;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .check-btn:hover { background-color: #e68a00; }
+
+        details {
+            background: #fff5f0;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔥☀️ Heat Index Checker ☀️🔥</h1>
+
+    <p style="color: white;">Stay safe and check how hot it actually feels outside!</p>
+
+    <div class="main-box">
+        
+        <details ontoggle="console.log('Instructions viewed')">
+            <summary>Click for Instructions</summary>
+            <p class="small">Enter the temperature and humidity below. We will use the NOAA formula to calculate the Heat Index.</p>
+        </details>
+
+        <p class="label-text">Degree in °C</p>
+        <input type="number" id="tempInput" placeholder="e.g. 30">
+
+        <p class="label-text">Humidity in %</p>
+        <input type="number" id="humidInput" placeholder="e.g. 60">
+
+        <button class="btn check-btn" onclick="calculateHeat()">Check Status</button>
+
+        <hr>
+        <p class="small">Source: <a href="https://www.weather.gov" target="_blank">National Weather Service</a></p>
+    </div>
+
+    <script>
+        function calculateHeat() {
+            let temp = parseFloat(document.getElementById("tempInput").value);
+            let humid = parseFloat(document.getElementById("humidInput").value);
+            if (isNaN(temp) || isNaN(humid)) {
+                alert("Please enter valid numbers!");
+                return;
+            }
+            let heatIndex = temp + (0.33 * humid) - 4;
+            let status = "";
+
+            if (heatIndex <= 27) {
+                status = "Comfortable / Cool";
+            } else if (heatIndex <= 32) {
+                status = "Warm";
+            } else if (heatIndex <= 37) {
+                status = "Hot";
+            } else if (heatIndex <= 41) {
+                status = "Very Hot / Caution";
+            } else {
+                status = "Extreme Heat / Danger";
+            }
+            alert("Heat Index: " + heatIndex.toFixed(1) + "°C\nStatus: " + status);
+            
+            // Checklist: JavaScript Comment (Like this one!)
+        }
+    </script>
+
+</body>
+</html>
